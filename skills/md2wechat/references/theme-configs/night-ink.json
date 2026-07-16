@@ -1,0 +1,38 @@
+{
+  "name": "night-ink",
+  "displayName": "墨夜深色",
+  "description": "深邃、高级、程序员/创作者圈子。适合技术深度、AI/编程、夜间阅读。",
+  "vars": {
+    "bg_outer": "#0f172a",
+    "bg_card": "#1e293b",
+    "text_primary": "#d1d5db",
+    "text_heading": "#f3f4f6",
+    "text_secondary": "#9ca3af",
+    "accent": "#a78bfa",
+    "quote_bg": "#1e293b",
+    "quote_border": "#a78bfa",
+    "divider_color": "#334155",
+    "border_radius": "8px",
+    "font_body": "15px",
+    "font_h1": "20px",
+    "font_h2": "17px",
+    "font_caption": "12px",
+    "line_height": "1.75",
+    "letter_spacing": "0.5px",
+    "padding_outer": "0",
+    "padding_card": "0",
+    "margin_paragraph": "1.2em",
+    "margin_heading_top": "2em",
+    "margin_heading_bottom": "0.6em",
+    "margin_image": "24px auto"
+  },
+  "elements": {
+    "heading_decoration": "symbol",
+    "heading_style": "在标题文字前添加 ◈ 符号，符号颜色 #a78bfa 带 text-shadow: 0 0 8px rgba(167,139,250,0.4)，文字颜色 #f3f4f6",
+    "divider_style": "细线：<hr style=\"border:none;border-top:1px solid #334155;margin:28px 0;\">",
+    "quote_style": "左边框 3px solid #a78bfa + 背景 #1e293b + padding 14px 16px + 文字色 #9ca3af + font-size 14px + border-radius 4px",
+    "strong_style": "font-weight:bold;color:#a78bfa",
+    "image_style": "max-width:100%;display:block;margin:24px auto;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.3)",
+    "image_caption": "text-align:center;font-size:12px;color:#9ca3af;margin-top:8px;line-height:1.6"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "editorial-minimal",
+  "displayName": "编辑极简",
+  "description": "极简、大气、国际杂志感。适合深度思考、商业分析、知识干货。",
+  "vars": {
+    "bg_outer": "#ffffff",
+    "bg_card": "#ffffff",
+    "text_primary": "#3f3f3f",
+    "text_heading": "#1a1a1a",
+    "text_secondary": "#a5a5a5",
+    "accent": "#d0d0d0",
+    "quote_bg": "#f9f9f9",
+    "quote_border": "#d0d0d0",
+    "divider_color": "#cccccc",
+    "border_radius": "0px",
+    "font_body": "15px",
+    "font_h1": "20px",
+    "font_h2": "17px",
+    "font_caption": "12px",
+    "line_height": "1.75",
+    "letter_spacing": "1px",
+    "padding_outer": "0",
+    "padding_card": "0",
+    "margin_paragraph": "1.2em",
+    "margin_heading_top": "2.5em",
+    "margin_heading_bottom": "0.8em",
+    "margin_image": "32px auto"
+  },
+  "elements": {
+    "heading_decoration": "none",
+    "heading_style": "纯文字加粗，无装饰，上方大留白（margin-top: 2.5em），标题与正文之间靠间距产生层次感",
+    "divider_style": "居中三点：<p style=\"text-align:center;color:#cccccc;font-size:14px;letter-spacing:12px;margin:32px 0;\">···</p>",
+    "quote_style": "左边框 3px solid #d0d0d0 + 背景 #f9f9f9 + padding 14px 16px + 文字色 #888888 + font-size 14px",
+    "strong_style": "font-weight:bold;color:#1a1a1a（比正文深一级即可，不加额外颜色）",
+    "image_style": "max-width:100%;display:block;margin:32px auto;border-radius:0",
+    "image_caption": "text-align:center;font-size:12px;color:#a5a5a5;margin-top:8px;line-height:1.6"
+  }
+}

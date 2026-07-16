@@ -1,0 +1,38 @@
+{
+  "name": "warm-humanist",
+  "displayName": "暖调人文",
+  "description": "温暖、有温度、文艺但不矫情。适合生活随笔、人物故事、读书笔记。",
+  "vars": {
+    "bg_outer": "#fdfcfa",
+    "bg_card": "#fdfcfa",
+    "text_primary": "#4a4a4a",
+    "text_heading": "#3d3d3d",
+    "text_secondary": "#a5a5a5",
+    "accent": "#b5977a",
+    "quote_bg": "#faf7f4",
+    "quote_border": "#b5977a",
+    "divider_color": "#e8e2dc",
+    "border_radius": "0px",
+    "font_body": "15px",
+    "font_h1": "20px",
+    "font_h2": "17px",
+    "font_caption": "12px",
+    "line_height": "1.75",
+    "letter_spacing": "1px",
+    "padding_outer": "0",
+    "padding_card": "0",
+    "margin_paragraph": "1.2em",
+    "margin_heading_top": "2em",
+    "margin_heading_bottom": "0.6em",
+    "margin_image": "28px auto"
+  },
+  "elements": {
+    "heading_decoration": "left-border",
+    "heading_style": "border-left:4px solid #b5977a;padding-left:12px;font-weight:bold",
+    "divider_style": "细线：<hr style=\"border:none;border-top:1px solid #e8e2dc;margin:28px 32px;\">",
+    "quote_style": "左边框 3px solid #b5977a + 背景 #faf7f4 + padding 14px 16px + 文字色 #7a7a7a + font-size 14px + border-radius 0",
+    "strong_style": "font-weight:bold;color:#b5977a",
+    "image_style": "max-width:100%;display:block;margin:28px auto;border-radius:4px",
+    "image_caption": "text-align:center;font-size:12px;color:#a5a5a5;margin-top:8px;line-height:1.6"
+  }
+}

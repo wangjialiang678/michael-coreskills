@@ -1,0 +1,45 @@
+{
+  "_note": "规范 MCP 清单(超集, 通用 mcpServers 结构)。密钥用 ${ENV} 引用, 真值放各机 .env / api-vault, 不写进本文件。绝对路径命令已归一化为 npx/uvx 便于换机。安装见 INSTALL.md。",
+  "mcpServers": {
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@brave/brave-search-mcp-server"],
+      "env": { "BRAVE_API_KEY": "${BRAVE_API_KEY}" }
+    },
+    "exa": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": { "EXA_API_KEY": "${EXA_API_KEY}" }
+    },
+    "tavily-search": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@latest"],
+      "env": { "TAVILY_API_KEY": "${TAVILY_API_KEY}" }
+    },
+    "scrapling": {
+      "command": "uvx",
+      "args": ["scrapling", "mcp"],
+      "_note": "源机原为本地 Scrapling venv; 此处归一化为 uvx, 换机可用, 首次实测"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["chrome-devtools-mcp@latest"]
+    },
+    "jina": {
+      "command": "npx",
+      "args": ["-y", "jina-mcp-tools", "--transport", "stdio"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "baidu-search": {
+      "command": "uvx",
+      "args": ["baidu-mcp-server"]
+    },
+    "gitmcp": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://gitmcp.io/docs"]
+    }
+  }
+}

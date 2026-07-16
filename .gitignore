@@ -1,0 +1,15 @@
+# 密钥
+.env
+*.env
+!.env.example
+
+# 可再生工件
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# skill 内若被 npm/uv 安装出来的依赖(build.sh 已排除同步，这里双保险)
+skills/**/node_modules/
+skills/**/.venv/

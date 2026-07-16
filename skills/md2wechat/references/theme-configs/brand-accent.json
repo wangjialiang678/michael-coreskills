@@ -1,0 +1,38 @@
+{
+  "name": "brand-accent",
+  "displayName": "品牌强调",
+  "description": "克制的品牌感，一种颜色贯穿全文。适合品牌宣传、产品介绍、企业通讯。用户可通过 --brand-color 参数指定品牌色。",
+  "vars": {
+    "bg_outer": "#ffffff",
+    "bg_card": "#ffffff",
+    "text_primary": "#3f3f3f",
+    "text_heading": "{{brand_color|#1a56db}}",
+    "text_secondary": "#a5a5a5",
+    "accent": "{{brand_color|#1a56db}}",
+    "quote_bg": "{{brand_color_5pct|rgba(26,86,219,0.05)}}",
+    "quote_border": "{{brand_color|#1a56db}}",
+    "divider_color": "{{brand_color|#1a56db}}",
+    "border_radius": "0px",
+    "font_body": "15px",
+    "font_h1": "20px",
+    "font_h2": "17px",
+    "font_caption": "12px",
+    "line_height": "1.75",
+    "letter_spacing": "1px",
+    "padding_outer": "0",
+    "padding_card": "0",
+    "margin_paragraph": "1.2em",
+    "margin_heading_top": "2em",
+    "margin_heading_bottom": "0.6em",
+    "margin_image": "28px auto"
+  },
+  "elements": {
+    "heading_decoration": "left-border",
+    "heading_style": "border-left:4px solid {{brand_color|#1a56db}};padding-left:12px;font-weight:bold;color:{{brand_color|#1a56db}}",
+    "divider_style": "居中菱形：<p style=\"text-align:center;color:{{brand_color|#1a56db}};font-size:12px;margin:28px 0;\">◆</p>",
+    "quote_style": "左边框 3px solid {{brand_color|#1a56db}} + 背景 {{brand_color_5pct|rgba(26,86,219,0.05)}} + padding 14px 16px + 文字色 #666666 + font-size 14px",
+    "strong_style": "font-weight:bold;color:{{brand_color|#1a56db}}",
+    "image_style": "max-width:100%;display:block;margin:28px auto;border-radius:0",
+    "image_caption": "text-align:center;font-size:12px;color:#a5a5a5;margin-top:8px;line-height:1.6"
+  }
+}
