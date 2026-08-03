@@ -62,8 +62,17 @@ cat > .claude/workflow/prompt-{task.id}.txt <<'PROMPT'
 PROMPT
 
 tcd start -p codex -m - -d {worktree_path} --timeout 20 \
+  --require-commit \
+  {for each file in task.files:}      --require-file {file} \
+  --require-cmd "{task.verification_command}" \
   < .claude/workflow/prompt-{task.id}.txt
 ```
+
+The `--require-*` flags declare the **acceptance contract** (tcd ≥ v0.5.0):
+what must be true for this task to count as done. They come straight from the
+task definition — `task.files` are the deliverables, `verification_command` is
+the check, and `--require-commit` catches the agent that does the work and
+forgets to commit. Phase 0's verdict table is the source for anything extra.
 
 > ⚠️ **Do NOT pass `--worktree` here.** Phase 2.1.5 already created
 > `.worktrees/{task.id}` on branch `auto-dev/{task.id}`, and that is the branch
@@ -84,7 +93,7 @@ Poll every 30 seconds: `tcd check --json <job_id>`
 | Explicit failure | state = `failed` | Decide by error field: retry or abandon |
 | Working normally | exit code = 1, turn_count > 0 | Do not intervene, NO timeout |
 | Provider outage / bad model | warnings contains `PROVIDER_ERROR` | Read the pane; if the API is failing, kill and re-dispatch — it will not recover |
-| Turn idle | exit code = 0 | **Not** proof of completion — go to 2.5 and verify deliverables |
+| Turn idle | exit code = 0 | **Not** proof of completion — run `tcd verify <job_id>` |
 
 **Key principle**: Long Codex execution is normal. Do NOT use time thresholds to judge "stuck".
 Only auto-fallback on: `TURN0_STUCK` (never started) and exit code 2 (context blown).
@@ -239,9 +248,20 @@ After each sub-agent/Codex task reports completion:
 
 3. **Independent verification** (main agent runs, NOT trusting sub-agent's claim):
    ```bash
-   cd {worktree_path} && {task.verification_command}
+   tcd verify {task.job_id}     # 0=complete, 1=incomplete, 2=no contract, 3=not found
    ```
-   Exit code ≠ 0 → task failed, increment retries
+   This evaluates the contract declared at dispatch — deliverable files exist,
+   the verification command exits 0, the branch carries commits. It replaces
+   hand-running the command, because it also catches "wrote the tests, never
+   implemented" and "did the work, never committed".
+
+   - exit 0 → task done
+   - exit 1 → **not** done. `tcd verify --json` names the failing clause; feed
+     that back with `tcd send {task.job_id} "continue: <clause> is not
+     satisfied"` — the session resumes, no need to re-dispatch
+   - exit 2 → the dispatch forgot its `--require-*` flags; fall back to running
+     `{task.verification_command}` by hand and fix the dispatch
+   - Repeated exit 1 beyond the retry budget → task failed, increment retries
 
 4. Update task-pool.json: status → done/failed, record worktree_branch
 
