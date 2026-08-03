@@ -61,12 +61,19 @@ cat > .claude/workflow/prompt-{task.id}.txt <<'PROMPT'
 {task prompt per 2.3 template}
 PROMPT
 
-tcd start -p codex -m - -d {worktree_path} --timeout 20 \
+tcd start -p codex -m - -d {worktree_path} --timeout 20 --json \
   --require-commit \
   {for each file in task.files:}      --require-file {file} \
   --require-cmd "{task.verification_command}" \
   < .claude/workflow/prompt-{task.id}.txt
 ```
+
+Read `job_id` from the JSON on stdout and record it in task-pool.json. Do not
+grep it out of human-readable text — that is a silent drift point the moment
+the wording changes.
+
+`--require-commit` works here even though auto-dev owns the worktree: tcd
+records HEAD at dispatch and acceptance asks whether it moved (tcd >= v0.6.0).
 
 The `--require-*` flags declare the **acceptance contract** (tcd ≥ v0.5.0):
 what must be true for this task to count as done. They come straight from the
@@ -261,6 +268,7 @@ After each sub-agent/Codex task reports completion:
      satisfied"` — the session resumes, no need to re-dispatch
    - exit 2 → the dispatch forgot its `--require-*` flags; fall back to running
      `{task.verification_command}` by hand and fix the dispatch
+   - exit 3 → the job record is gone (someone ran `tcd clean`); re-dispatch
    - Repeated exit 1 beyond the retry budget → task failed, increment retries
 
 4. Update task-pool.json: status → done/failed, record worktree_branch

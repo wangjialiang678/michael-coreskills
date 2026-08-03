@@ -64,6 +64,11 @@ command is also what restores the auto-stash and removes the worktree. Merging b
 hand and then killing the job is how uncommitted user changes ended up stranded
 in `git stash` for weeks.
 
+If you ever use `tcd merge --squash`, note it stops before cleanup (tcd >=
+v0.6.0): `git merge --squash` only stages, so you must commit before the
+worktree and branch are released. It will tell you so rather than reporting a
+merge that did not happen.
+
 P0 is fast (compile + unit tests + entry loadable, ~30 seconds).
 
 ## 3.2 Verification Loop

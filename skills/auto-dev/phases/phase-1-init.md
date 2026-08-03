@@ -45,7 +45,7 @@ Record to `workflow-state.json` config field.
 ### Codex preflight (coder=codex only)
 
 ```bash
-tcd --version   # must be >= 0.5.0 (acceptance contracts)
+tcd --version   # must be >= 0.6.0 (caller-owned worktree acceptance)
 tcd doctor      # exit 0 = pass, 1 = warnings, 2 = errors
 ```
 

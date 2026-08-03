@@ -26,6 +26,7 @@ Detection via `tcd check --json <job_id>` (poll every 30 seconds):
 |-----------|---------|--------|
 | warnings contains `TURN0_STUCK` | Codex never started executing | Kill → switch to Claude Code Agent |
 | exit code = 2 | Context limit reached | Mark task blocked (too large, needs splitting) |
+| exit code = 4 | The job itself failed (tcd >= v0.6.0; it used to return 0) | Read `error`, retry or abandon — do not treat as success |
 | state = `failed`, turn_count > 0 | Codex tried but failed | Retry twice → switch to Claude Code Agent (salvage the worktree first if kill keeps it) |
 | exit code = 1, turn_count > 0 | Working normally | Do NOT intervene, no timeout |
 | exit code = 0 | Turn went idle — **not** proof of completion | Verify deliverables (2.5); if incomplete, `tcd send <job_id> "continue: ..."` resumes the same session |
