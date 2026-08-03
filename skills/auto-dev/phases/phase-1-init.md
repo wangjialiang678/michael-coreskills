@@ -2,6 +2,13 @@
 
 Complete all preparation: PRD parsing, config selection, test plan, hooks deployment, base code commit.
 
+> **Precondition**: Phase 0 is complete and `workflow-state.json` carries a
+> `closed_loop_contract`. If not, go back to `phases/phase-0-feasibility.md` —
+> starting without the feasibility gate means promising "I won't interrupt you"
+> without being able to keep it.
+> The test plan in 1.6 must follow Phase 0's verdict table rather than inventing
+> its own acceptance criteria.
+
 ---
 
 ## 1.1 Read PRD
@@ -30,10 +37,27 @@ Confirm two options with user:
 - Off — basic build check only
 
 **Coder**: Who does the coding?
-- Codex (default) — tcd start --worktree
+- Codex (default) — `tcd start` into auto-dev's own worktree (no `--worktree`; see phase-2 2.2)
 - Claude Code sub-agent — Agent(isolation="worktree")
 
 Record to `workflow-state.json` config field.
+
+### Codex preflight (coder=codex only)
+
+```bash
+tcd --version   # must be >= 0.4.0
+tcd doctor      # exit 0 = pass, 1 = warnings, 2 = errors
+```
+
+`tcd doctor` reports whether each provider CLI is present and whether the pane
+strings tcd matches on still hold. Every readiness and completion decision is a
+substring match against upstream TUI wording, so an upstream CLI upgrade breaks
+detection *silently* — the job reads as working forever or idle immediately, and
+you only find out at timeout. Run it after upgrading Codex.
+
+- exit 2 (errors) → fix before dispatching, or switch coder to Claude Code
+- exit 1 (warnings) → log to dev-log.md and continue; ghost-job warnings are
+  cleared by `tcd jobs`
 
 ## 1.4 Split Tasks (No-Placeholder Standard)
 
@@ -133,7 +157,7 @@ Read ALL of the following (in order):
 3. `docs/design/user-stories.md` (if exists)
 
 If NO scenario document found → STOP and ask user:
-"未找到场景文档。请提供 scenarios.md 或在 PRD 中标注用户场景章节。"
+"No scenario document found. Please provide scenarios.md or mark the user scenario sections in the PRD."
 
 ### Step 2: Generate Scenario Test Matrix
 
@@ -141,7 +165,7 @@ For EACH scenario in the document, generate:
 
 | Scenario | Steps | Happy Path Test | Error Path Test | Boundary Test |
 |----------|-------|-----------------|-----------------|---------------|
-| e.g. 用户登录 | 打开页面→输入→提交→跳转 | ✅ | ✅ 密码错误 | ✅ 超长输入 |
+| e.g. User login | Open page → Enter → Submit → Redirect | ✅ | ✅ Wrong password | ✅ Oversized input |
 
 ### Step 3: P0 Survival Tests (4-6 items)
 
@@ -186,8 +210,8 @@ test-plan.md must include a traceability matrix linking scenarios to tests:
 
 | Scenario Doc Section | Test File | Test Cases | Type |
 |---------------------|-----------|------------|------|
-| scenarios.md §2.1 "用户首次登录" | tests/e2e/login.test.ts | login-happy, login-error, login-boundary | [scenario] |
-| PRD §3.2 "数据导出" | tests/unit/export.test.ts | export-csv, export-json | [feature] |
+| scenarios.md §2.1 "First-time user login" | tests/e2e/login.test.ts | login-happy, login-error, login-boundary | [scenario] |
+| PRD §3.2 "Data export" | tests/unit/export.test.ts | export-csv, export-json | [feature] |
 
 Save to `docs/test-plan.md`. Initialize `docs/dev-log.md` with verification table header:
 

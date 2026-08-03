@@ -6,6 +6,12 @@ Merge all worktree branches, run P0/P1 verification loop, generate delivery repo
 
 ## 3.0 Environment Pre-Check (automatic)
 
+> Phase 0 already did a full environment and credential inventory before the run
+> started; this is a **re-check** (are dependencies still intact, is the port
+> still free). **Discovering a missing API key here means Phase 0 was done
+> badly** — log it to dev-log, because it means this run interrupted the user
+> and broke the promise Phase 0's go-ahead made.
+
 **Before merging and testing, automatically check the environment needed for closed-loop verification**:
 
 ```
@@ -48,7 +54,16 @@ for task in sorted_by_dependency(done_tasks):
 # After all merges complete, proceed to 3.2
 ```
 
-Note: Always use `git merge --no-ff`, do not rely on tcd merge (avoids worktree cleanup errors).
+Note: `git merge --no-ff` is correct here **because auto-dev owns the worktrees** —
+Phase 2 dispatches Codex without `--worktree`, so tcd never created a branch of
+its own and `tcd merge` would have nothing to merge. This is not a workaround.
+
+If you ever do dispatch with `--worktree`, the inverse holds: the work lives on
+`tcd/<job_id>`, and you must use `tcd merge <job_id>` rather than raw git — that
+command is also what restores the auto-stash and removes the worktree. Merging by
+hand and then killing the job is how uncommitted user changes ended up stranded
+in `git stash` for weeks.
+
 P0 is fast (compile + unit tests + entry loadable, ~30 seconds).
 
 ## 3.2 Verification Loop
@@ -115,7 +130,16 @@ After all verification passes, generate `.claude/workflow/delivery-report.md`:
 
 ## Remaining Issues
 - {List blocked tasks and tests, or "None"}
+
+## Manual Residue (from the Phase 0 closed-loop contract)
+{List every entry of workflow-state.json closed_loop_contract.manual_residue:
+ the criterion / why the agent cannot verify it / who owns it.
+ If there are none, write "None — this run was fully closed-loop".}
 ```
+
+**Manual residue must appear in the delivery report.** Phase 0 got the user to
+explicitly accept that these parts stay outside automated verification; delivery
+is where that debt is handed back. Otherwise they will assume everything passed.
 
 Update workflow-state.json: `phase = "completed"`
 
@@ -133,3 +157,4 @@ Update workflow-state.json: `phase = "completed"`
 - [ ] delivery-report.md generated with full task + verification details
 - [ ] workflow-state.json phase = "completed"
 - [ ] Delivery report shown to user
+- [ ] If Phase 0 decided `degraded`, the report lists every manual_residue entry
